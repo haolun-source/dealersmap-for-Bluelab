@@ -39,7 +39,7 @@
 - `data/showba_taichung.csv`：小北百貨台中門市
 - `data/trplus_taichung.csv`：特力屋台中門市
 - `data/homebox_taichung.csv`：Homebox 台中門市
-- `web/`：地圖網頁（index.html + stores.js）
+- `index.html` + `stores.js`：地圖網頁（GitHub Pages 使用）
 
 ## 使用方法
 

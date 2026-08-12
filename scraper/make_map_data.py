@@ -8,7 +8,7 @@ import json
 import re
 
 INPUT = "data/taichung_hardware_stores.csv"
-OUTPUT = "web/stores.js"
+OUTPUT = "stores.js"
 
 # 品牌對應顏色
 COLORS = {
