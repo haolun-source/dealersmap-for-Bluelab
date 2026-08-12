@@ -52,12 +52,14 @@ def main():
             "地址": address,
             "電話": phone,
             "營業時間": open_time,
+            "緯度": s.get("latitude", ""),
+            "經度": s.get("longitude", ""),
             "資料來源": URL,
         })
     rows.sort(key=lambda r: r["地址"])
     with open(OUTPUT, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=[
-            "品牌", "店名", "地址", "電話", "營業時間", "資料來源"])
+            "品牌", "店名", "地址", "電話", "營業時間", "緯度", "經度", "資料來源"])
         writer.writeheader()
         writer.writerows(rows)
     print(f"成功抓取 {len(rows)} 家台中特力屋門市 -> {OUTPUT}")

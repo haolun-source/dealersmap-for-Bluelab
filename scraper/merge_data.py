@@ -13,7 +13,7 @@ FILES = [
     "data/homebox_taichung.csv",
 ]
 OUTPUT = "data/taichung_hardware_stores.csv"
-FIELDNAMES = ["品牌", "店名", "地址", "電話", "營業時間", "資料來源"]
+FIELDNAMES = ["品牌", "店名", "地址", "電話", "營業時間", "緯度", "經度", "資料來源"]
 
 
 def main():

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台中連鎖五金行地圖</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: "Microsoft JhengHei", Arial, sans-serif; }
+    #map { height: 100vh; width: 100vw; }
+    #filter {
+      position: absolute; top: 10px; left: 10px; z-index: 1000;
+      background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.3);
+      max-height: 80vh; overflow-y: auto; width: 210px;
+    }
+    #filter h1 { font-size: 16px; margin: 0 0 8px; }
+    #filter label { display: block; font-size: 13px; margin: 3px 0; cursor: pointer; }
+    #filter input[type=checkbox] { margin-right: 6px; }
+    #count { font-size: 12px; color: #666; margin-top: 6px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div id="filter">
+    <h1>台中連鎖五金行</h1>
+    <div id="brands"></div>
+    <div id="count"></div>
+  </div>
+  <div id="map"></div>
+
+  <script src="stores.js"></script>
+  <script>
+    const map = L.map('map').setView([24.17, 120.67], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const brands = [...new Set(STORES.map(s => s.brand))];
+    const markers = {};
+
+    brands.forEach(brand => {
+      markers[brand] = L.layerGroup();
+      STORES.filter(s => s.brand === brand).forEach(s => {
+        const popup = `<strong>${s.name}</strong><br>${s.brand}<br>${s.address}<br>電話：${s.phone || '無'}<br>營業：${s.hours || '無'}`;
+        L.marker([s.lat, s.lng], { title: s.name })
+          .bindPopup(popup)
+          .addTo(markers[brand]);
+      });
+      markers[brand].addTo(map);
+    });
+
+    const filterBox = document.getElementById('filter');
+    const brandBox = document.getElementById('brands');
+    const countBox = document.getElementById('count');
+
+    brands.forEach(brand => {
+      const store = STORES.find(s => s.brand === brand);
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="checkbox" checked> <span class="dot" style="background:${store.color}"></span>${brand} (${STORES.filter(s => s.brand === brand).length})`;
+      label.querySelector('input').addEventListener('change', function () {
+        if (this.checked) markers[brand].addTo(map);
+        else map.removeLayer(markers[brand]);
+        updateCount();
+      });
+      brandBox.appendChild(label);
+    });
+
+    function updateCount() {
+      let n = 0;
+      brands.forEach(b => {
+        if (markers[b]._map) n += markers[b].getLayers().length;
+      });
+      countBox.textContent = `目前顯示 ${n} 家門市`;
+    }
+    updateCount();
+  </script>
+</body>
+</html>
